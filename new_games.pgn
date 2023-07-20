@@ -1,4 +1,44 @@
 [Event "Rated Blitz game"]
+[Site "https://lichess.org/oDFNVfGL"]
+[Date "2023.07.19"]
+[White "Juamisaac"]
+[Black "TuttlePower"]
+[Result "0-1"]
+[UTCDate "2023.07.19"]
+[UTCTime "23:01:43"]
+[WhiteElo "1574"]
+[BlackElo "1558"]
+[WhiteRatingDiff "-7"]
+[BlackRatingDiff "+6"]
+[Variant "Standard"]
+[TimeControl "180+0"]
+[ECO "C44"]
+[Termination "Time forfeit"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Bc4 Bb4+ 5. c3 dxc3 6. bxc3 Ba5 7. Ba3 Nf6 8. e5 Ng4 9. O-O Ncxe5 10. Nxe5 Nxe5 11. Re1 f6 12. f4 Bb6+ 13. Kh1 d6 14. fxe5 fxe5 0-1
+
+
+[Event "Rated Blitz game"]
+[Site "https://lichess.org/xFdSnhzS"]
+[Date "2023.07.19"]
+[White "fabritino"]
+[Black "TuttlePower"]
+[Result "0-1"]
+[UTCDate "2023.07.19"]
+[UTCTime "22:56:54"]
+[WhiteElo "1523"]
+[BlackElo "1553"]
+[WhiteRatingDiff "-5"]
+[BlackRatingDiff "+5"]
+[Variant "Standard"]
+[TimeControl "180+0"]
+[ECO "C44"]
+[Termination "Normal"]
+
+1. e4 e5 2. Nf3 Nc6 3. d3 Nf6 4. Bg5 h6 5. Bxf6 Qxf6 6. Nc3 d6 7. Nd5 Qd8 8. g3 Be6 9. Bg2 Bxd5 10. exd5 Nd4 11. Nxd4 exd4 12. O-O Qe7 13. Re1 Qxe1+ 14. Qxe1+ Be7 15. Qb4 Bf6 16. Qxb7 O-O 17. Qxc7 Rab8 18. Qxd6 Rxb2 19. Qc5 a6 20. Qa3 Rxc2 21. Qxa6 Rd2 22. Kf1 Bg5 23. f4 Bf6 24. Ke1 Rxg2 25. a4 Rg1+ 26. Kf2 Rxa1 27. a5 Ra3 28. Ke2 Re8+ 29. Kf3 h5 30. h4 Re3+ 31. Kg2 Ra2+ 32. Kf1 Rxg3 33. d6 Rh3 34. Kg1 Re3 35. Kf1 Bxh4 36. Qc8+ Kh7 37. d7 Re1# 0-1
+
+
+[Event "Rated Blitz game"]
 [Site "https://lichess.org/BZidxHXU"]
 [Date "2023.07.17"]
 [White "Jony-777"]
