@@ -1,4 +1,304 @@
 [Event "Rated Blitz game"]
+[Site "https://lichess.org/Jxir9mkb"]
+[Date "2023.07.25"]
+[White "TuttlePower"]
+[Black "TrMyfeniks"]
+[Result "0-1"]
+[UTCDate "2023.07.25"]
+[UTCTime "12:19:14"]
+[WhiteElo "1565"]
+[BlackElo "1536"]
+[WhiteRatingDiff "-6"]
+[BlackRatingDiff "+6"]
+[Variant "Standard"]
+[TimeControl "180+0"]
+[ECO "B20"]
+[Termination "Normal"]
+
+1. e4 c5 2. Bc4 e5 3. Nf3 Nc6 4. Nc3 Nf6 5. Ng5 d5 6. exd5 Nxd5 7. Qf3 Qxg5 8. Bxd5 f6 9. Bxc6+ bxc6 10. Qxc6+ Kf7 11. Qxa8 Be7 12. Qxa7 Be6 13. d3 Qxg2 14. Rf1 Bh3 15. Kd2 Qxf1 16. Nd5 Qxf2+ 17. Kc3 Qd4+ 18. Kb3 Qxd5+ 19. c4 Qxd3+ 20. Ka4 Qxc4+ 21. Ka5 Qb4+ 22. Ka6 Bc8+ 23. Qb7 Bxb7+ 24. Ka7 Ra8# 0-1
+
+
+[Event "Rated Blitz game"]
+[Site "https://lichess.org/svJvNnKK"]
+[Date "2023.07.25"]
+[White "flojd22"]
+[Black "TuttlePower"]
+[Result "0-1"]
+[UTCDate "2023.07.25"]
+[UTCTime "12:16:44"]
+[WhiteElo "1584"]
+[BlackElo "1559"]
+[WhiteRatingDiff "-7"]
+[BlackRatingDiff "+6"]
+[Variant "Standard"]
+[TimeControl "180+0"]
+[ECO "A21"]
+[Termination "Normal"]
+
+1. c4 e5 2. Nc3 Bc5 3. a3 Qf6 4. Ne4 Qb6 5. e3 Nf6 6. Nxc5 Qxc5 7. Ne2 d5 8. d4 exd4 9. exd4 Qxc4 10. Bg5 Nc6 11. g3 Bg4 12. Bxf6 gxf6 13. Bg2 O-O-O 14. Rc1 Qb5 15. Nc3 Rhe8+ 16. Ne2 Bxe2 0-1
+
+
+[Event "Rated Blitz game"]
+[Site "https://lichess.org/EA8UZr7H"]
+[Date "2023.07.25"]
+[White "Svetic"]
+[Black "TuttlePower"]
+[Result "0-1"]
+[UTCDate "2023.07.25"]
+[UTCTime "12:15:14"]
+[WhiteElo "1524"]
+[BlackElo "1554"]
+[WhiteRatingDiff "-5"]
+[BlackRatingDiff "+5"]
+[Variant "Standard"]
+[TimeControl "180+0"]
+[ECO "C50"]
+[Termination "Normal"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. d3 Nf6 5. Nc3 d6 6. Bg5 O-O 7. h3 h6 8. Bh4 Nd4 9. Nxd4 Bxd4 10. Nd5 g5 11. Nxf6+ Qxf6 12. Qg4 Bxg4 0-1
+
+
+[Event "Rated Blitz game"]
+[Site "https://lichess.org/vN23bN22"]
+[Date "2023.07.24"]
+[White "TuttlePower"]
+[Black "dface82"]
+[Result "0-1"]
+[UTCDate "2023.07.24"]
+[UTCTime "18:51:03"]
+[WhiteElo "1560"]
+[BlackElo "1513"]
+[WhiteRatingDiff "-6"]
+[BlackRatingDiff "+6"]
+[Variant "Standard"]
+[TimeControl "180+0"]
+[ECO "C00"]
+[Termination "Normal"]
+
+1. d4 e6 2. e4 c5 3. c3 cxd4 4. cxd4 Nc6 5. Nc3 Qb6 6. Nf3 Nf6 7. Be3 Qxb2 8. Rc1 Nb4 9. e5 Ng4 10. Bd2 Nxa2 11. Nxa2 Qxa2 12. Rc2 Qb3 13. Bc4 Qa4 14. O-O b5 15. Bd3 Bb7 16. Ng5 Qxd4 17. h3 Nxe5 18. Be3 Qxd3 19. Rd2 Qf5 20. Rc2 h6 21. Rc7 Bc6 22. Rxa7 hxg5 23. Qa1 Bxg2 24. f3 Qxh3 25. Rxa8+ Ke7 26. Qa3+ Kf6 27. Bxg5+ Kg6 28. Kf2 Bxf1 29. Be3 Qg2+ 30. Ke1 Qe2# 0-1
+
+
+[Event "Rated Blitz game"]
+[Site "https://lichess.org/wV9Jd7YC"]
+[Date "2023.07.24"]
+[White "Oskar2812"]
+[Black "TuttlePower"]
+[Result "1/2-1/2"]
+[UTCDate "2023.07.24"]
+[UTCTime "18:39:07"]
+[WhiteElo "1571"]
+[BlackElo "1560"]
+[WhiteRatingDiff "-1"]
+[BlackRatingDiff "+0"]
+[Variant "Standard"]
+[TimeControl "180+0"]
+[ECO "D00"]
+[Termination "Time forfeit"]
+
+1. d4 d5 2. Bf4 Bf5 3. Nf3 Nf6 4. e3 Nc6 5. h3 h5 6. Bd3 Bxd3 7. Qxd3 e6 8. Nc3 Nb4 9. Qd2 g6 10. Ne5 Nc6 11. Nxc6 bxc6 12. Be5 Bb4 13. Qd3 O-O 14. e4 dxe4 15. Qe3 Nd5 16. Qxe4 Nxc3 17. bxc3 Bxc3+ 18. Ke2 Bxa1 19. Qf4 Kh7 20. g4 Rb8 21. gxh5 Rb2 22. hxg6+ Kg8 23. Qh6 Rxc2+ 24. Kf3 fxg6+ 25. Kg2 Rcxf2+ 26. Kg3 R8f3+ 27. Kg4 Rg2+ 28. Kxf3 Qd5+ 29. Ke3 Bxd4+ 30. Bxd4 e5 31. Rd1 Rg3+ 32. Kf2 Qf3+ 33. Ke1 exd4 34. Qd2 Qh1+ 35. Ke2 Re3+ 36. Kf2 Qh2+ 37. Kf1 Qh1+ 38. Kf2 Qf3+ 39. Kg1 Qg3+ 40. Qg2 Qxg2+ 41. Kxg2 Re2+ 42. Kg3 Rxa2 43. Rxd4 Ra3+ 44. Kg4 Ra4 45. Rf4 Rxf4+ 46. Kxf4 a5 47. Ke4 a4 48. Kd4 a3 49. Kc3 a2 50. Kb2 a1=Q+ 51. Kxa1 g5 52. Kb2 Kg7 53. Kc3 Kh6 54. Kd3 Kh5 55. Kd4 Kh4 56. Ke3 Kxh3 57. Kf3 g4+ 58. Kf4 g3 59. Kf5 g2 60. Kf6 Kh2 61. Ke7 g1=Q 62. Kd7 Kh1 63. Kxc7 Qd1 64. Kxc6 Qc1+ 65. Kd6 Qc2 66. Ke5 Kg2 67. Kf4 1/2-1/2
+
+
+[Event "Rated Blitz game"]
+[Site "https://lichess.org/PJzRNszf"]
+[Date "2023.07.24"]
+[White "podium1"]
+[Black "TuttlePower"]
+[Result "0-1"]
+[UTCDate "2023.07.24"]
+[UTCTime "18:32:04"]
+[WhiteElo "1545"]
+[BlackElo "1555"]
+[WhiteRatingDiff "-6"]
+[BlackRatingDiff "+5"]
+[Variant "Standard"]
+[TimeControl "180+0"]
+[ECO "D00"]
+[Termination "Time forfeit"]
+
+1. d4 d5 2. Bg5 h6 3. Bh4 g5 4. Bg3 Bg7 5. e3 Nf6 6. c4 dxc4 7. Bxc4 Ne4 8. Qf3 f5 9. h4 g4 10. Qf4 h5 11. Nc3 Bh6 12. Qe5 Rf8 13. Nxe4 fxe4 14. Qxh5+ Rf7 15. Qxf7+ Kd7 16. Be6+ Kc6 17. Rc1+ Kb6 18. Bxc8 Qxc8 19. Qb3+ Ka6 20. Qc4+ b5 21. Qd5 Nd7 22. Qc6+ Nb6 23. Bxc7 Qg8 24. Bxb6 axb6 25. Qxh6 Qxa2 26. Ne2 Qxb2 27. O-O Qxe2 28. Ra1+ Kb7 29. Rxa8 Kxa8 30. Qc6+ Kb8 31. Qxb6+ Kc8 32. Rc1+ Kd7 33. Qc7+ Ke6 34. Rc6+ Kf7 35. Qf4+ Ke8 36. Rc8+ Kd7 37. Qc7+ Ke6 38. Qc6+ Kf7 39. Qxe4 g3 40. Qf4+ Ke6 41. Qxg3 Qe1+ 42. Kh2 b4 43. Rc6+ Kd7 44. Qc7+ Ke8 45. Rh6 Kf7 46. Qf4+ Ke8 47. Qb8+ Kd7 48. Qb7+ Ke8 0-1
+
+
+[Event "Rated Blitz game"]
+[Site "https://lichess.org/9FgdXCup"]
+[Date "2023.07.24"]
+[White "TuttlePower"]
+[Black "ARK1487"]
+[Result "0-1"]
+[UTCDate "2023.07.24"]
+[UTCTime "18:20:59"]
+[WhiteElo "1560"]
+[BlackElo "1553"]
+[WhiteRatingDiff "-5"]
+[BlackRatingDiff "+24"]
+[Variant "Standard"]
+[TimeControl "180+0"]
+[ECO "B01"]
+[Termination "Time forfeit"]
+
+1. e4 d5 2. exd5 e6 3. dxe6 Bxe6 4. Nc3 Bd6 5. Nf3 Nf6 6. d4 Nbd7 7. Bd3 Nd5 8. O-O O-O 9. Ng5 Nxc3 10. Bxh7+ Kh8 11. Qh5 g6 12. Bxg6+ Kg7 13. Nh7 fxg6 14. Qh6+ Kg8 15. Qxg6+ Kh8 16. Bg5 Rg8 17. Qh5 Rxg5 18. Nxg5+ Kg7 19. bxc3 Qf6 20. Nxe6+ Qxe6 21. Rae1 Qg6 22. Qd5 Nf6 23. Qxb7 Rh8 24. Qxa7 Ng4 25. Re3 Nxe3 26. fxe3 Rf8 27. Rxf8 Kxf8 28. Qb8+ Ke7 29. a4 Qxc2 30. a5 Qd1+ 31. Kf2 Qd2+ 32. Kf3 Qd1+ 33. Ke4 Qb1+ 34. Kd5 Qxb8 35. a6 Qa7 36. c4 Qxa6 37. c5 Bxc5 38. dxc5 Qb5 39. e4 c6+ 40. Kd4 Qb4+ 41. Kd3 Qb3+ 42. Kd4 Qb4+ 43. Ke5 Qxc5+ 44. Kf4 Qd6+ 45. Kf3 Ke6 46. h4 Qe5 47. g4 c5 0-1
+
+
+[Event "Rated Blitz game"]
+[Site "https://lichess.org/jSWfBSaz"]
+[Date "2023.07.24"]
+[White "TuttlePower"]
+[Black "Albertvelikii"]
+[Result "0-1"]
+[UTCDate "2023.07.24"]
+[UTCTime "18:08:40"]
+[WhiteElo "1566"]
+[BlackElo "1582"]
+[WhiteRatingDiff "-6"]
+[BlackRatingDiff "+5"]
+[Variant "Standard"]
+[TimeControl "180+0"]
+[ECO "C00"]
+[Termination "Normal"]
+
+1. e4 e6 2. Bc4 g5 3. e5 h5 4. d4 Bg7 5. Nf3 g4 6. Nh4 Qxh4 7. Nc3 a6 8. d5 b5 9. Bd3 Qe7 10. Be3 exd5 11. Nxd5 Qxe5 12. Be2 c6 13. Bf4 Qxb2 14. Nc7+ Kd8 15. Nxa8 Qxa1 16. Qxa1 Bxa1 17. Bxb8 Bc3+ 18. Kd1 Ba5 19. Bd3 Ne7 20. Be5 Rg8 21. Bg3 Bb7 22. Re1 Bxa8 23. Bh4 Bb4 24. Re2 Rg6 25. Bxg6 fxg6 26. c3 Bc5 27. Kc2 Ke8 28. Kd3 Kf7 29. f3 Nf5 30. Bg5 Be7 31. Bxe7 Nxe7 32. fxg4 hxg4 33. g3 c5 34. c4 b4 35. Re5 d6 36. Kc2 dxe5 37. Kb3 Nf5 38. Ka4 Be4 39. Ka5 Bd3 40. Kxa6 Bxc4+ 41. Ka5 Nd4 42. Kb6 Ne6 43. Kc6 e4 44. Kd6 e3 45. h3 gxh3 46. g4 e2 47. g5 e1=Q 48. a4 Qa1 49. Kc6 Qxa4+ 50. Kd6 Qa6+ 51. Ke5 Nxg5 52. Kf4 Kf6 53. Kg4 Qe6+ 54. Kh4 Qd6 55. Kg4 Qd4+ 56. Kg3 Qd3+ 57. Kh4 Qe4+ 58. Kg3 Qf3+ 59. Kh4 Qf4# 0-1
+
+
+[Event "Rated Blitz game"]
+[Site "https://lichess.org/nZY0Bqre"]
+[Date "2023.07.24"]
+[White "TuttlePower"]
+[Black "mkemal33"]
+[Result "1-0"]
+[UTCDate "2023.07.24"]
+[UTCTime "18:01:03"]
+[WhiteElo "1560"]
+[BlackElo "1536"]
+[WhiteRatingDiff "+6"]
+[BlackRatingDiff "-6"]
+[Variant "Standard"]
+[TimeControl "180+0"]
+[ECO "B20"]
+[Termination "Normal"]
+
+1. e4 c5 2. Bc4 Nc6 3. Nf3 e5 4. d3 Nf6 5. O-O d6 6. Nc3 Be6 7. Bxe6 fxe6 8. Bg5 h6 9. Bxf6 gxf6 10. Nd2 f5 11. Qh5+ Kd7 12. Qf7+ Qe7 13. Qh5 fxe4 14. Ndxe4 Nd4 15. Nd2 Nxc2 16. Rac1 Nd4 17. Nc4 Bg7 18. Na4 b5 19. Ne3 bxa4 20. Rc4 Nf5 21. Rxa4 Nxe3 22. fxe3 Rhf8 23. Rxf8 Qxf8 24. Ra6 Qf5 25. Qd1 h5 26. Qa4+ Ke7 27. Qc6 Rf8 28. Qxd6+ Kf6 29. e4 Qf4 30. Qxe6+ Kg5 31. Qg6+ Kh4 32. g3+ Qxg3+ 33. hxg3+ Kh3 34. Qxh5+ Kxg3 35. Rg6+ Kf4 36. Qg5+ Kf3 37. Qg3+ Ke2 38. Qg2+ Kxd3 39. Rxg7 Rf4 40. Rg3+ Kd4 41. Qd2+ Kxe4 42. Qe2+ Kf5 43. Rf3 Rxf3 44. Qxf3+ Ke6 45. Qb7 Kf5 46. Qxa7 e4 47. Qxc5+ Kf4 48. Qc2 e3 49. Qe2 Ke4 50. b4 Kd4 51. b5 Kc5 52. a4 Kb6 53. a5+ Kxa5 54. Qxe3 Kxb5 55. Kf2 Kc4 56. Ke2 Kd5 57. Qd3+ Ke5 58. Ke3 Ke6 59. Qd4 Kf5 60. Qe4+ Kf6 61. Kf4 Kf7 62. Qe5 Kg6 63. Qf5+ Kh6 64. Kg4 Kg7 65. Kg5 Kg8 66. Kg6 Kh8 67. Qf8# 1-0
+
+
+[Event "Rated Blitz game"]
+[Site "https://lichess.org/7H0e1uQj"]
+[Date "2023.07.24"]
+[White "sandro2502"]
+[Black "TuttlePower"]
+[Result "1-0"]
+[UTCDate "2023.07.24"]
+[UTCTime "17:52:41"]
+[WhiteElo "1542"]
+[BlackElo "1567"]
+[WhiteRatingDiff "+6"]
+[BlackRatingDiff "-7"]
+[Variant "Standard"]
+[TimeControl "180+0"]
+[ECO "C21"]
+[Termination "Time forfeit"]
+
+1. e4 e5 2. d4 exd4 3. c3 dxc3 4. Bc4 Nf6 5. e5 Qe7 6. Qe2 cxb2 7. Bxb2 Qb4+ 8. Bc3 Qe7 9. exf6 Qxe2+ 10. Bxe2 gxf6 11. Bxf6 Rg8 12. g3 Rg6 13. Bb2 Nc6 14. Nf3 d6 15. O-O Bh3 16. Re1 O-O-O 17. Nc3 Bg7 18. Rac1 Nd4 19. Nh4 Nxe2+ 20. Nxe2 Rg5 21. Bxg7 Rxg7 22. Nf4 c5 23. Re7 a6 24. Rce1 b5 25. Re8 Rxe8 26. Rxe8+ Kc7 27. Re7+ Kb6 28. Nd5+ Kc6 29. Nf4 Bg4 30. Kg2 c4 31. f3 c3 32. Re1 Bd7 33. Rc1 b4 34. a3 a5 35. Nd3 Kb5 36. axb4 axb4 37. f4 Bc6+ 38. Kf2 d5 39. Nf5 Rg8 40. Nd4+ Kc4 41. Nxc6 Kxd3 42. Ne5+ Kd2 43. Ra1 d4 44. Nc4+ Kc2 45. Ne5 d3 46. Ra2+ Kb3 47. Ra1 d2 48. Nd3 Kc4 49. Ke2 Re8+ 50. Kd1 Kxd3 51. Ra6 b3 52. Rd6+ Kc4 53. Rc6+ Kb5 54. Rxc3 b2 55. Kxd2 b1=Q 56. Rc2 Qe1+ 57. Kd3 Re3+ 58. Kd4 Qd2+ 59. Rxd2 Rd3+ 60. Ke4 Kc4 61. Kf5 Rd5+ 62. Kg4 Rxd2 63. h4 Rh2 64. Kg5 h6+ 65. Kh5 Rg2 66. g4 f6 67. Kxh6 Re2 68. g5 Re4 69. gxf6 1-0
+
+
+[Event "Rated Blitz game"]
+[Site "https://lichess.org/Y0tvAPxJ"]
+[Date "2023.07.24"]
+[White "ramob21"]
+[Black "TuttlePower"]
+[Result "1/2-1/2"]
+[UTCDate "2023.07.24"]
+[UTCTime "14:47:22"]
+[WhiteElo "1590"]
+[BlackElo "1566"]
+[WhiteRatingDiff "+0"]
+[BlackRatingDiff "+1"]
+[Variant "Standard"]
+[TimeControl "180+0"]
+[ECO "D06"]
+[Termination "Normal"]
+
+1. d4 d5 2. c4 Bf5 3. cxd5 Qxd5 4. Nc3 Qa5 5. Bd2 Nc6 6. e4 Bg6 7. Bb5 e6 8. d5 exd5 9. exd5 a6 10. dxc6 axb5 11. cxb7 Rb8 12. Nf3 Bc5 13. Qb3 Bd3 14. Ne5 Bc4 15. Nxc4 bxc4 16. Qxc4 Nf6 17. O-O O-O 18. Qb5 Qxb5 19. Nxb5 Rxb7 20. a4 c6 21. Nc3 Rxb2 22. a5 Rxd2 23. a6 Nd5 24. Nxd5 Rxd5 25. a7 Bxa7 26. Rxa7 c5 27. Rc7 h6 28. Rc1 Rfd8 29. h3 Kf8 30. R7xc5 Rxc5 31. Rxc5 Rd1+ 32. Kh2 g5 33. Rf5 Kg7 34. f4 Kg6 35. Re5 gxf4 36. Re4 Kg5 37. h4+ Kg4 38. Re7 f5 39. Rh7 Kxh4 40. Rxh6+ Kg5 41. Rh8 Rd3 42. Rh3 Rxh3+ 43. Kxh3 f3 44. gxf3 Kf4 45. Kg2 Ke3 46. Kg3 f4+ 47. Kg2 Ke2 48. Kg1 Ke3 49. Kg2 Ke2 50. Kg1 Kxf3 51. Kf1 Kg3 52. Kg1 f3 53. Kf1 f2 54. Ke2 Kg2 55. Ke3 f1=Q 56. Kd4 Qe1 57. Kd5 Qf2 58. Ke5 Kf3 59. Kd5 Qe3 60. Kd6 Ke4 61. Ke6 Qd4 62. Kf7 Qd5+ 63. Kf6 Qe5+ 64. Kg6 Kd5 65. Kf7 Qf5+ 66. Ke7 Ke5 67. Kd8 Qe6 68. Kc7 Qd6+ 69. Kb7 Kd5 70. Ka7 Qc6 71. Kb8 Kc5 72. Ka7 Qb6+ 73. Ka8 Kc6 1/2-1/2
+
+
+[Event "Rated Blitz game"]
+[Site "https://lichess.org/lldidTlA"]
+[Date "2023.07.24"]
+[White "Denverbros"]
+[Black "TuttlePower"]
+[Result "0-1"]
+[UTCDate "2023.07.24"]
+[UTCTime "14:39:24"]
+[WhiteElo "1570"]
+[BlackElo "1560"]
+[WhiteRatingDiff "-6"]
+[BlackRatingDiff "+6"]
+[Variant "Standard"]
+[TimeControl "180+0"]
+[ECO "C51"]
+[Termination "Normal"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4 Nxb4 5. c3 Nc6 6. d4 exd4 7. cxd4 Bb4+ 8. Bd2 Bxd2+ 9. Nbxd2 d6 10. Qb3 Be6 11. d5 Na5 12. Qb5+ Bd7 13. Qxa5 Nf6 14. O-O O-O 15. Rab1 b6 16. Qc3 a5 17. Rfe1 Re8 18. a4 Bg4 19. h3 Bxf3 20. Nxf3 Rxe4 21. Rxe4 Nxe4 22. Qd3 Nc5 23. Qc2 Qf6 24. Bb5 h6 25. Bc6 Rd8 26. Re1 g6 27. Qd2 Kg7 28. Qe3 Rf8 29. Nh4 Qxh4 30. Qd4+ Qf6 31. Qh4 Qxh4 0-1
+
+
+[Event "Rated Blitz game"]
+[Site "https://lichess.org/xBfrOnkH"]
+[Date "2023.07.24"]
+[White "TuttlePower"]
+[Black "snncn"]
+[Result "1-0"]
+[UTCDate "2023.07.24"]
+[UTCTime "14:17:53"]
+[WhiteElo "1554"]
+[BlackElo "1598"]
+[WhiteRatingDiff "+6"]
+[BlackRatingDiff "-6"]
+[Variant "Standard"]
+[TimeControl "180+0"]
+[ECO "C42"]
+[Termination "Normal"]
+
+1. e4 e5 2. Bc4 Nf6 3. Nf3 h6 4. Nxe5 d5 5. exd5 Nxd5 6. Qf3 Be6 7. O-O Qf6 8. Qxf6 Nxf6 9. Bxe6 fxe6 10. Re1 Nbd7 11. Ng6 O-O-O 12. Nxh8 Bc5 13. Nf7 Rf8 14. Ne5 Nxe5 15. Rxe5 Bd6 16. Rxe6 Ng4 17. f3 Bc5+ 18. Kf1 Nxh2+ 19. Ke2 g5 20. d3 g4 21. fxg4 Nxg4 22. Bd2 Rf2+ 23. Kd1 Rf1+ 24. Be1 Nf2+ 25. Ke2 Rh1 26. Bxf2 Bxf2 27. Kxf2 Kd7 28. Re1 Rh4 29. Nd2 Rf4+ 30. Nf3 1-0
+
+
+[Event "Rated Blitz game"]
+[Site "https://lichess.org/qZNLm3jA"]
+[Date "2023.07.24"]
+[White "TuttlePower"]
+[Black "RkLark_5"]
+[Result "1-0"]
+[UTCDate "2023.07.24"]
+[UTCTime "14:09:16"]
+[WhiteElo "1549"]
+[BlackElo "1506"]
+[WhiteRatingDiff "+5"]
+[BlackRatingDiff "-5"]
+[Variant "Standard"]
+[TimeControl "180+0"]
+[ECO "C44"]
+[Termination "Normal"]
+
+1. e4 e5 2. Bc4 Nc6 3. Nf3 Nf6 4. d4 exd4 5. Nxd4 Nxd4 6. Qxd4 Bb4+ 7. Bd2 Bxd2+ 8. Qxd2 O-O 9. e5 Qe7 10. f4 Ne4 11. Qe2 Qh4+ 12. g3 Nxg3 13. Qf2 Nxh1 14. Qxh4 d6 15. Qe7 Bh3 16. Qxc7 dxe5 17. fxe5 Rac8 18. Qxb7 Rxc4 19. Nc3 Rg4 20. O-O-O Nf2 21. Re1 Rf4 22. Ne2 Bc8 23. Qxa7 Ne4 24. Nxf4 Nf2 25. a4 Nh3 26. Nxh3 Bxh3 27. b4 Bc8 28. b5 Re8 29. a5 h5 30. b6 Kf8 31. a6 Bxa6 32. Qxa6 Re7 33. b7 Re8 34. Qa7 Kg8 35. Qa8 Rxa8 36. bxa8=Q+ Kh7 37. Qg2 g6 38. h4 Kh6 39. Rd1 Kh7 40. Rd8 Kh6 41. Qg5+ Kh7 42. Qf6 Kh6 43. Qxf7 g5 44. Rh8# 1-0
+
+
+[Event "Rated Blitz game"]
+[Site "https://lichess.org/OaXc62sC"]
+[Date "2023.07.24"]
+[White "TuttlePower"]
+[Black "Whiteiverson41"]
+[Result "1-0"]
+[UTCDate "2023.07.24"]
+[UTCTime "14:09:03"]
+[WhiteElo "1542"]
+[BlackElo "1599"]
+[WhiteRatingDiff "+7"]
+[BlackRatingDiff "-7"]
+[Variant "Standard"]
+[TimeControl "180+0"]
+[ECO "B00"]
+[Termination "Normal"]
+
+1. e4 Nc6 2. Bc4 d5 1-0
+
+
+[Event "Rated Blitz game"]
 [Site "https://lichess.org/EgIwcyZw"]
 [Date "2023.07.24"]
 [White "asalawyer80"]
