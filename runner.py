@@ -104,7 +104,7 @@ def get_latest_game_time(supabase):
     return started.replace(tzinfo=timezone.utc)
 
 
-def fetch_games(since):
+def fetch_games(since, token):
     """Stream parsed games, oldest first, so an interrupted run can resume."""
     params = {"sort": "dateAsc", "opening": "true"}
     if since:
@@ -112,7 +112,11 @@ def fetch_games(since):
     with requests.get(
         EXPORT_URL,
         params=params,
-        headers={"Accept": "application/x-chess-pgn"},
+        headers={
+            "Accept": "application/x-chess-pgn",
+            "Authorization": f"Bearer {token}",
+            "User-Agent": "lichess-supabase-sync",
+        },
         stream=True,
         timeout=(10, 60),
     ) as response:
@@ -132,13 +136,13 @@ def save_games(supabase, games):
     return len(response.data)
 
 
-def sync(supabase):
+def sync(supabase, token):
     latest = get_latest_game_time(supabase)
     print(f"Newest stored game: {latest}")
 
     fetched = added = 0
     batch = []
-    for game in fetch_games(latest - OVERLAP if latest else None):
+    for game in fetch_games(latest - OVERLAP if latest else None, token):
         fetched += 1
         batch.append(game)
         if len(batch) == BATCH_SIZE:
@@ -154,7 +158,7 @@ def main():
     supabase: Client = create_client(
         os.environ["SUPABASE_URL"], os.environ["SUPABASE_KEY"]
     )
-    sync(supabase)
+    sync(supabase, os.environ["LICHESS_TOKEN"])
 
 
 if __name__ == "__main__":
