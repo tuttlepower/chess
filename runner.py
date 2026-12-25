@@ -1,7 +1,15 @@
-"""Sync finished Lichess games into the Supabase `games` table."""
+"""Copy new finished Lichess games to Supabase and to a PGN backup.
+
+Usage: python runner.py {supabase,pgn}
+
+Each target works out for itself which games it is missing, so either can
+fail or fall behind without affecting the other.
+"""
+import argparse
 import os
 import re
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 import requests
 from dotenv import load_dotenv
@@ -9,6 +17,7 @@ from supabase import Client, create_client
 
 USERNAME = "TuttlePower"
 EXPORT_URL = f"https://lichess.org/api/games/user/{USERNAME}"
+PGN_PATH = Path(__file__).with_name("tuttlepower_games.pgn")
 BATCH_SIZE = 200
 # Re-read a little before the newest stored game. Duplicates are ignored.
 OVERLAP = timedelta(days=1)
@@ -45,7 +54,8 @@ def split_games(lines):
         yield game
 
 
-def parse_game(lines):
+def parse_headers(lines):
+    """Split a game's lines into a dict of headers and a list of move lines."""
     headers = {}
     moves = []
     for line in lines:
@@ -58,12 +68,23 @@ def parse_game(lines):
     if not headers.get("site"):
         # E.g. an HTML error page: fail rather than store junk.
         raise ValueError(f"Not a Lichess PGN game: {lines[0][:100]!r}")
+    # Lichess now writes /game/<id>; older games use /<id>.
+    headers["site"] = headers["site"].replace("lichess.org/game/", "lichess.org/")
+    return headers, moves
 
+
+def parse_time(date, time):
+    """Combine a UTC date (dashes or dots) and time into a datetime."""
+    started = datetime.fromisoformat(f"{date.replace('.', '-')}T{time}")
+    return started.replace(tzinfo=timezone.utc)
+
+
+def parse_game(lines):
+    headers, moves = parse_headers(lines)
     move_text = " ".join(moves)
     return {
         "event": headers.get("event", ""),
-        # Lichess now writes /game/<id>; stored rows use /<id>.
-        "site": headers["site"].replace("lichess.org/game/", "lichess.org/"),
+        "site": headers["site"],
         "date": to_date(headers.get("date")),
         "white": headers.get("white", ""),
         "black": headers.get("black", ""),
@@ -101,15 +122,17 @@ def get_latest_game_time(supabase):
     )
     if not rows:
         return None
-    started = datetime.fromisoformat(f"{rows[0]['utc_date']}T{rows[0]['utc_time']}")
-    return started.replace(tzinfo=timezone.utc)
+    return parse_time(rows[0]["utc_date"], rows[0]["utc_time"])
 
 
-def fetch_games(since):
-    """Stream parsed games, oldest first, so an interrupted run can resume."""
+def fetch_games(latest):
+    """Stream each game's PGN lines, oldest first so a failed run can resume.
+
+    Starts a little before `latest`, or from the first game if it is None.
+    """
     params = {"sort": "dateAsc", "opening": "true"}
-    if since:
-        params["since"] = int(since.timestamp() * 1000)
+    if latest:
+        params["since"] = int((latest - OVERLAP).timestamp() * 1000)
     with requests.get(
         EXPORT_URL,
         params=params,
@@ -123,8 +146,7 @@ def fetch_games(since):
     ) as response:
         response.raise_for_status()
         response.encoding = "utf-8"
-        for lines in split_games(response.iter_lines(decode_unicode=True)):
-            yield parse_game(lines)
+        yield from split_games(response.iter_lines(decode_unicode=True))
 
 
 def save_games(supabase, games):
@@ -137,15 +159,18 @@ def save_games(supabase, games):
     return len(response.data)
 
 
-def sync(supabase):
+def sync_supabase():
+    supabase: Client = create_client(
+        os.environ["SUPABASE_URL"], os.environ["SUPABASE_KEY"]
+    )
     latest = get_latest_game_time(supabase)
-    print(f"Newest stored game: {latest}")
+    print(f"Newest game in Supabase: {latest}")
 
     fetched = added = 0
     batch = []
-    for game in fetch_games(latest - OVERLAP if latest else None):
+    for lines in fetch_games(latest):
         fetched += 1
-        batch.append(game)
+        batch.append(parse_game(lines))
         if len(batch) == BATCH_SIZE:
             added += save_games(supabase, batch)
             batch = []
@@ -154,12 +179,46 @@ def sync(supabase):
     print(f"Fetched {fetched} games, added {added} new")
 
 
+def format_game(headers, moves):
+    """Format one game, headers first, with its trailing blank lines."""
+    return "\n".join([*headers, "", *moves, "", "", ""])
+
+
+def sync_pgn(path=PGN_PATH):
+    """Append missing games, oldest first, so each commit stays small."""
+    seen = set()
+    latest = None
+    if path.exists():
+        with path.open(encoding="utf-8") as file:
+            for lines in split_games(file):
+                headers, _ = parse_headers(lines)
+                seen.add(headers["site"])
+                started = parse_time(headers["utcdate"], headers["utctime"])
+                latest = max(latest or started, started)
+    print(f"Newest game in {path.name}: {latest}")
+
+    fetched = added = 0
+    with path.open("a", encoding="utf-8", newline="\n") as file:
+        for lines in fetch_games(latest):
+            fetched += 1
+            headers, moves = parse_headers(lines)
+            if headers["site"] in seen:
+                continue
+            seen.add(headers["site"])
+            file.write(format_game(lines[: len(lines) - len(moves)], moves))
+            added += 1
+    print(f"Fetched {fetched} games, added {added} new")
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("target", choices=["supabase", "pgn"])
+    args = parser.parse_args()
     load_dotenv()
-    supabase: Client = create_client(
-        os.environ["SUPABASE_URL"], os.environ["SUPABASE_KEY"]
-    )
-    sync(supabase)
+    if args.target == "supabase":
+        sync_supabase()
+    else:
+        sync_pgn()
 
 
 if __name__ == "__main__":
