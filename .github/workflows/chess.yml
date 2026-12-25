@@ -6,7 +6,7 @@ on:
   workflow_dispatch:  # Allows manual triggering of the workflow
 
 permissions:
-  contents: write  # To commit the PGN backup
+  contents: write  # To commit new games
 
 concurrency:
   group: chess-sync
@@ -28,22 +28,37 @@ jobs:
       id: install
       run: pip install requests python-dotenv supabase
 
-    - name: Add new games to Supabase
+    # Each step below runs even if an earlier one failed. Any failure still
+    # turns the job red.
+    - name: Lichess to Supabase
       env:
         SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
         SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
-      run: python runner.py supabase
+      run: python runner.py lichess supabase
 
-    # Runs even if Supabase failed. The job still ends red in that case.
-    - name: Add new games to the PGN backup
-      id: pgn
+    - name: Chess.com to Supabase
       if: ${{ !cancelled() && steps.install.outcome == 'success' }}
-      run: python runner.py pgn
+      env:
+        SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+        SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+      run: python runner.py chesscom supabase
 
-    - name: Commit the PGN backup
-      if: ${{ !cancelled() && steps.pgn.outcome == 'success' }}
+    - name: Lichess to PGN backup
+      if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+      run: python runner.py lichess pgn
+
+    - name: Chess.com to PGN backup
+      if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+      run: python runner.py chesscom pgn
+
+    - name: Build page data
+      if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+      run: python build_page_data.py
+
+    - name: Commit new games
+      if: ${{ !cancelled() && steps.install.outcome == 'success' }}
       run: |
-        git add tuttlepower_games.pgn
+        git add tuttlepower_games.pgn chesscom_games.pgn data/games.json
         if git diff --cached --quiet; then
           echo "No new games"
           exit 0
