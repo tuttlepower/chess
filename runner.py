@@ -1,84 +1,161 @@
+"""Sync finished Lichess games into the Supabase `games` table."""
 import os
-from supabase import create_client, Client
-import requests
-from datetime import datetime, timedelta
 import re
+from datetime import datetime, timedelta, timezone
+
+import requests
 from dotenv import load_dotenv
+from supabase import Client, create_client
 
-# Load environment variables from .env file
-load_dotenv()
+USERNAME = "TuttlePower"
+EXPORT_URL = f"https://lichess.org/api/games/user/{USERNAME}"
+BATCH_SIZE = 200
+# Re-read a little before the newest stored game. Duplicates are ignored.
+OVERLAP = timedelta(days=1)
 
-# Initialize Supabase client
-url = os.environ['SUPABASE_URL']
-key = os.environ['SUPABASE_KEY']
-supabase: Client = create_client(url, key)
+HEADER_RE = re.compile(r'^\[(\w+) "(.*)"\]$')
 
-def insert_game(game_data):
-    response = supabase.table('games').insert(game_data).execute()
-    print(response.data)
 
-def retrieve_games():
-    # Calculate the timestamp for midnight at the start of the previous day
-    yesterday_midnight = datetime.now().replace(hour=0, minute=0, second=0, microsecond=0) - timedelta(days=1)
-    epoch_yesterday_midnight = int(yesterday_midnight.timestamp())
+def to_int(value):
+    """Parse a PGN number; absent or unknown ("?") values become None."""
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return None
 
-    response = requests.get(
-        "https://lichess.org/games/export/TuttlePower",
-        params={"since": epoch_yesterday_midnight * 1000}
-        )
-    
-    return response.text
 
-def parse_pgn_games(pgn_text):
-    games = pgn_text.strip().split("\n\n\n")
-    
-    def parse_pgn(pgn):
-        headers = {}
-        moves = []
-        lines = pgn.strip().split("\n")
-        for line in lines:
-            if line.startswith("["):
-                key, value = re.match(r'\[(\w+) "([^"]+)"\]', line).groups()
-                headers[key.lower()] = value
-            elif line.strip() and not line.startswith("["):
-                moves.append(line.strip())
-        
-        move_text = " ".join(moves)
-        move_count = len(move_text.split()) // 2
-        checkmate = "#" in move_text
-        
-        game_data = {
-            "event": headers.get("event", ""),
-            "site": headers.get("site", ""),
-            "date": headers.get("date", ""),
-            "white": headers.get("white", ""),
-            "black": headers.get("black", ""),
-            "result": headers.get("result", ""),
-            "utc_date": headers.get("utcdate", ""),
-            "utc_time": headers.get("utctime", ""),
-            "white_elo": int(headers.get("whiteelo", 0)),
-            "black_elo": int(headers.get("blackelo", 0)),
-            "white_rating_diff": int(headers.get("whiteratingdiff", 0)),
-            "black_rating_diff": int(headers.get("blackratingdiff", 0)),
-            "variant": headers.get("variant", ""),
-            "time_control": headers.get("timecontrol", ""),
-            "eco": headers.get("eco", ""),
-            "termination": headers.get("termination", ""),
-            "opening_name": "",  # This would need to be determined if available
-            "move_count": move_count,
-            "checkmate": checkmate,
-            "pgn": move_text
-        }
-        return game_data
+def to_date(value):
+    """Convert a PGN date (2026.07.21) to ISO; unknown dates become None."""
+    if not value or "?" in value:
+        return None
+    return value.replace(".", "-")
 
-    return [insert_game(parse_pgn(game)) for game in games]
 
-def get_most_recent_game():
-    response = supabase.table('games').select('*').order('date', desc=True).limit(1).execute()
-    if response.data:
-        return response.data[0]
-    return None
+def split_games(lines):
+    """Yield the lines of each game from an iterable of PGN lines."""
+    game = []
+    for line in lines:
+        line = line.strip()
+        if line.startswith("[Event ") and game:
+            yield game
+            game = []
+        if line:
+            game.append(line)
+    if game:
+        yield game
 
-# Example usage
-most_recent_game = get_most_recent_game()
-print(f"Most recent game: {most_recent_game}")
+
+def parse_game(lines):
+    headers = {}
+    moves = []
+    for line in lines:
+        match = HEADER_RE.match(line)
+        if match and not moves:
+            headers[match.group(1).lower()] = match.group(2)
+        else:
+            moves.append(line)
+
+    if not headers.get("site"):
+        # E.g. an HTML error page: fail rather than store junk.
+        raise ValueError(f"Not a Lichess PGN game: {lines[0][:100]!r}")
+
+    move_text = " ".join(moves)
+    return {
+        "event": headers.get("event", ""),
+        "site": headers["site"],
+        "date": to_date(headers.get("date")),
+        "white": headers.get("white", ""),
+        "black": headers.get("black", ""),
+        "result": headers.get("result", ""),
+        "utc_date": to_date(headers.get("utcdate")),
+        "utc_time": headers.get("utctime") or None,
+        "white_elo": to_int(headers.get("whiteelo")),
+        "black_elo": to_int(headers.get("blackelo")),
+        "white_rating_diff": to_int(headers.get("whiteratingdiff")),
+        "black_rating_diff": to_int(headers.get("blackratingdiff")),
+        "variant": headers.get("variant", ""),
+        "time_control": headers.get("timecontrol", ""),
+        "eco": headers.get("eco", ""),
+        "termination": headers.get("termination", ""),
+        "opening_name": headers.get("opening", ""),
+        # Token-based approximation, kept consistent with existing rows.
+        "move_count": len(move_text.split()) // 2,
+        "checkmate": "#" in move_text,
+        "pgn": move_text,
+    }
+
+
+def get_latest_game_time(supabase):
+    """Return the UTC start time of the newest stored game, or None."""
+    rows = (
+        supabase.table("games")
+        .select("utc_date,utc_time")
+        .not_.is_("utc_date", "null")
+        .not_.is_("utc_time", "null")
+        .order("utc_date", desc=True)
+        .order("utc_time", desc=True)
+        .limit(1)
+        .execute()
+        .data
+    )
+    if not rows:
+        return None
+    started = datetime.fromisoformat(f"{rows[0]['utc_date']}T{rows[0]['utc_time']}")
+    return started.replace(tzinfo=timezone.utc)
+
+
+def fetch_games(since):
+    """Stream parsed games, oldest first, so an interrupted run can resume."""
+    params = {"sort": "dateAsc", "opening": "true"}
+    if since:
+        params["since"] = int(since.timestamp() * 1000)
+    with requests.get(
+        EXPORT_URL,
+        params=params,
+        headers={"Accept": "application/x-chess-pgn"},
+        stream=True,
+        timeout=(10, 60),
+    ) as response:
+        response.raise_for_status()
+        response.encoding = "utf-8"
+        for lines in split_games(response.iter_lines(decode_unicode=True)):
+            yield parse_game(lines)
+
+
+def save_games(supabase, games):
+    """Insert games not already stored; return how many were new."""
+    response = (
+        supabase.table("games")
+        .upsert(games, on_conflict="site", ignore_duplicates=True)
+        .execute()
+    )
+    return len(response.data)
+
+
+def sync(supabase):
+    latest = get_latest_game_time(supabase)
+    print(f"Newest stored game: {latest}")
+
+    fetched = added = 0
+    batch = []
+    for game in fetch_games(latest - OVERLAP if latest else None):
+        fetched += 1
+        batch.append(game)
+        if len(batch) == BATCH_SIZE:
+            added += save_games(supabase, batch)
+            batch = []
+    if batch:
+        added += save_games(supabase, batch)
+    print(f"Fetched {fetched} games, added {added} new")
+
+
+def main():
+    load_dotenv()
+    supabase: Client = create_client(
+        os.environ["SUPABASE_URL"], os.environ["SUPABASE_KEY"]
+    )
+    sync(supabase)
+
+
+if __name__ == "__main__":
+    main()
