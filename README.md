@@ -1,26 +1,65 @@
 # chess
-https://chessopenings.com/eco/
 
-https://www.chessgames.com/chessecohelp.html
+My games from [Lichess](https://lichess.org/@/TuttlePower) and
+[Chess.com](https://www.chess.com/member/TuttlePower), synced every day, and a
+page that shows whether I'm getting better and which openings are working.
 
+**[See the page](https://tuttlepower.github.io/chess/)** ·
+[Compare two Lichess players](https://tuttlepower.github.io/chess/elo/elo.html)
 
-- Grab games from the day
-    - game_retreiver.py
-- Add the games to supabase
-    - db_service.py
+## How it works
 
+The [Daily Chess Games Sync](.github/workflows/chess.yml) workflow runs at
+midnight UTC, or by hand from the Actions tab. It:
 
-    
-- Run a report? maybe weekly?  
-    - What openings and I playing? Am I doing better or worse?
-    - Can I get puzzle count?
-    - time trouble? May be too annoying to put in report
+1. adds new games from each site to the Supabase `games` table
+2. adds the same games to the PGN backups
+3. rebuilds the data for the page
+4. commits the PGN and page data if anything changed
 
+Each step runs even if an earlier one failed, and any failure turns the job
+red. Every sync picks up where it left off, so the next run fills any gap.
 
-CREATE TABLE chess.games (
+## Files
+
+| Path | What it is |
+|---|---|
+| `runner.py` | Copies new games to Supabase or a PGN backup |
+| `build_page_data.py` | Turns the PGN backups into `data/games.json` |
+| `index.html` | The page |
+| `elo/` | Compares two Lichess players' ratings |
+| `tuttlepower_games.pgn` | All my Lichess games, oldest first |
+| `chesscom_games.pgn` | All my Chess.com games, oldest first |
+
+## Run it yourself
+
+```sh
+pip install requests python-dotenv supabase
+
+python runner.py lichess pgn         # or: chesscom pgn
+python runner.py lichess supabase    # or: chesscom supabase
+python build_page_data.py
+python -m http.server                # then open http://localhost:8000
+```
+
+The Supabase commands need `SUPABASE_URL` and `SUPABASE_KEY`, as environment
+variables or in a `.env` file here, and as Actions secrets on GitHub. The key must be a **secret**
+(`service_role`) key, because row-level security blocks the public one. Never
+commit it.
+
+## Database
+
+Supabase has one table, `public.games`. `site` holds the game's URL and is
+unique, which is what stops duplicates.
+
+<details>
+<summary>Table definition</summary>
+
+```sql
+CREATE TABLE public.games (
     game_id uuid PRIMARY KEY DEFAULT uuid_generate_v4(),
     event text,
-    site text,
+    site text UNIQUE,
     date date,
     white text,
     black text,
@@ -40,17 +79,25 @@ CREATE TABLE chess.games (
     checkmate boolean,
     pgn text
 );
+```
 
-https://ioaglobal.org/blog/integration-of-chess-and-data-science-techniques/#
+</details>
 
-https://towardsdatascience.com/tagged/chess
+Chess.com doesn't publish rating changes, so those columns are empty for its
+games. Its ratings are from after each game, while Lichess's are from before.
 
-https://arxiv.org/abs/2304.11425
+## Ideas
 
-https://medium.com/swlh/data-science-project-looking-for-hidden-insights-in-my-2-thousand-chess-games-27cfc06b6e94
+- Track puzzle counts
+- Look at time trouble beyond games lost on time
 
+## Reading
 
-https://www.chess.com/news/view/published-data-api#pubapi-endpoint-games-archive
-
-Description: Array of Live and Daily Chess games that a player has finished.
-URL pattern: https://api.chess.com/pub/player/{username}/games/{YYYY}/{MM}
+- [ECO opening codes](https://www.chessgames.com/chessecohelp.html) and
+  [chessopenings.com](https://chessopenings.com/eco/)
+- [Lichess API](https://lichess.org/api) and
+  [Chess.com API](https://www.chess.com/news/view/published-data-api)
+- [Integration of chess and data science techniques](https://ioaglobal.org/blog/integration-of-chess-and-data-science-techniques/)
+- [Hidden insights in my 2 thousand chess games](https://medium.com/swlh/data-science-project-looking-for-hidden-insights-in-my-2-thousand-chess-games-27cfc06b6e94)
+- [arXiv 2304.11425](https://arxiv.org/abs/2304.11425)
+- [Chess articles on Towards Data Science](https://towardsdatascience.com/tagged/chess)
