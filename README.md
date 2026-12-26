@@ -31,10 +31,6 @@ red. Every sync picks up where it left off, so the next run fills any gap.
 | `tuttlepower_games.pgn` | All my Lichess games, oldest first |
 | `chesscom_games.pgn` | All my Chess.com games, oldest first |
 
-`tuttlepower_games.json`, `tuttlepower_games.ndjson`, `new_games.pgn`,
-`single.json`, `latest_timestamp.txt` and `service/` are left over from earlier
-versions and are no longer used.
-
 ## Run it yourself
 
 ```sh
@@ -47,7 +43,7 @@ python -m http.server                # then open http://localhost:8000
 ```
 
 The Supabase commands need `SUPABASE_URL` and `SUPABASE_KEY`, as environment
-variables here and as Actions secrets on GitHub. The key must be a **secret**
+variables or in a `.env` file here, and as Actions secrets on GitHub. The key must be a **secret**
 (`service_role`) key, because row-level security blocks the public one. Never
 commit it.
 
