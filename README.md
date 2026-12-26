@@ -14,8 +14,9 @@ midnight UTC, or by hand from the Actions tab. It:
 
 1. adds new games from each site to the Supabase `games` table
 2. adds the same games to the PGN backups
-3. rebuilds the data for the page
-4. commits the PGN and page data if anything changed
+3. saves how many Lichess puzzles I did each day
+4. rebuilds the data for the page
+5. commits the PGN and page data if anything changed
 
 Each step runs even if an earlier one failed, and any failure turns the job
 red. Every sync picks up where it left off, so the next run fills any gap.
@@ -26,6 +27,7 @@ red. Every sync picks up where it left off, so the next run fills any gap.
 |---|---|
 | `runner.py` | Copies new games to Supabase or a PGN backup |
 | `build_page_data.py` | Turns the PGN backups into `data/games.json` |
+| `sync_puzzles.py` | Adds recent Lichess puzzle counts to `data/puzzles.json` |
 | `index.html` | The page |
 | `elo/` | Compares two Lichess players' ratings |
 | `tuttlepower_games.pgn` | All my Lichess games, oldest first |
@@ -46,6 +48,16 @@ The Supabase commands need `SUPABASE_URL` and `SUPABASE_KEY`, as environment
 variables or in a `.env` file here, and as Actions secrets on GitHub. The key must be a **secret**
 (`service_role`) key, because row-level security blocks the public one. Never
 commit it.
+
+## Embed the heatmap
+
+To show only the activity heatmap, for example in an Obsidian note:
+
+```html
+<iframe src="https://tuttlepower.github.io/chess/?embed&show=puzzles" width="100%" height="300"></iframe>
+```
+
+Leave out `&show=puzzles` to show games.
 
 ## Database
 
@@ -88,7 +100,6 @@ games. Its ratings are from after each game, while Lichess's are from before.
 
 ## Ideas
 
-- Track puzzle counts
 - Look at time trouble beyond games lost on time
 
 ## Reading

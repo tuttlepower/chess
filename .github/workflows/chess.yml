@@ -51,6 +51,10 @@ jobs:
       if: ${{ !cancelled() && steps.install.outcome == 'success' }}
       run: python runner.py chesscom pgn
 
+    - name: Lichess puzzle counts
+      if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+      run: python sync_puzzles.py
+
     - name: Build page data
       if: ${{ !cancelled() && steps.install.outcome == 'success' }}
       run: python build_page_data.py
@@ -58,7 +62,7 @@ jobs:
     - name: Commit new games
       if: ${{ !cancelled() && steps.install.outcome == 'success' }}
       run: |
-        git add tuttlepower_games.pgn chesscom_games.pgn data/games.json
+        git add tuttlepower_games.pgn chesscom_games.pgn data
         if git diff --cached --quiet; then
           echo "No new games"
           exit 0
