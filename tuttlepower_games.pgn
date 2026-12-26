@@ -353606,3 +353606,26 @@
 1. e4 c6 2. d4 d5 3. e5 Bf5 4. Nc3 e6 5. Nf3 c5 6. Bg5 cxd4 7. Bxd8 dxc3 8. bxc3 Nc6 9. Bh4 Ba3 10. Bb5 Ne7 11. Bxc6+ Nxc6 12. O-O O-O 13. Rb1 b6 14. Rb3 Be7 15. Bxe7 Nxe7 16. c4 dxc4 17. Rb4 b5 18. Rxb5 a6 19. Rb7 Nd5 20. Nd4 c3 21. Nxf5 exf5 22. Rd7 Rfe8 23. Qxd5 Rxe5 24. Qxe5 f4 25. Qxf4 Rb8 26. Qxb8# 1-0
 
 
+[Event "rated blitz game"]
+[Site "https://lichess.org/znRcfdUQ"]
+[Date "2026.12.26"]
+[Round "-"]
+[White "shree_raje"]
+[Black "TuttlePower"]
+[Result "0-1"]
+[GameId "znRcfdUQ"]
+[UTCDate "2026.12.26"]
+[UTCTime "02:34:02"]
+[WhiteElo "1588"]
+[BlackElo "1592"]
+[WhiteRatingDiff "-6"]
+[BlackRatingDiff "+6"]
+[Variant "Standard"]
+[TimeControl "180+0"]
+[ECO "B06"]
+[Opening "Modern Defense"]
+[Termination "Normal"]
+
+1. e4 g6 2. Nf3 Bg7 3. c3 d6 4. Bc4 Nf6 5. Qb3 O-O 6. Ng5 e6 7. f4 Nc6 8. f5 d5 9. exd5 exd5 10. fxg6 dxc4 11. gxh7+ Nxh7 12. Qb5 Re8+ 13. Kf1 Qf6+ 14. Nf3 Bg4 15. Qd5 Rad8 16. Qxc4 Bxf3 17. gxf3 Qxf3+ 18. Kg1 Re1+ 19. Qf1 Qxf1# 0-1
+
+
