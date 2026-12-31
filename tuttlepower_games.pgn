@@ -353629,3 +353629,49 @@
 1. e4 g6 2. Nf3 Bg7 3. c3 d6 4. Bc4 Nf6 5. Qb3 O-O 6. Ng5 e6 7. f4 Nc6 8. f5 d5 9. exd5 exd5 10. fxg6 dxc4 11. gxh7+ Nxh7 12. Qb5 Re8+ 13. Kf1 Qf6+ 14. Nf3 Bg4 15. Qd5 Rad8 16. Qxc4 Bxf3 17. gxf3 Qxf3+ 18. Kg1 Re1+ 19. Qf1 Qxf1# 0-1
 
 
+[Event "rated blitz game"]
+[Site "https://lichess.org/YKysiWp1"]
+[Date "2026.12.30"]
+[Round "-"]
+[White "dodecaphoniste"]
+[Black "TuttlePower"]
+[Result "1-0"]
+[GameId "YKysiWp1"]
+[UTCDate "2026.12.30"]
+[UTCTime "15:00:11"]
+[WhiteElo "1620"]
+[BlackElo "1598"]
+[WhiteRatingDiff "+6"]
+[BlackRatingDiff "-5"]
+[Variant "Standard"]
+[TimeControl "180+0"]
+[ECO "A00"]
+[Opening "Polish Opening: King's Indian Variation"]
+[Termination "Normal"]
+
+1. b4 g6 2. Bb2 Nf6 3. c4 Bg7 4. Nc3 O-O 5. e3 b6 6. Nf3 Bb7 7. Be2 c5 8. b5 a6 9. a4 axb5 10. axb5 Rxa1 11. Bxa1 d6 12. O-O Nbd7 13. d4 cxd4 14. Nxd4 Nh5 15. Bxh5 gxh5 16. Qxh5 Nf6 17. Qe2 e5 18. Nf5 Qd7 19. Nxg7 Kxg7 20. Rd1 Qe6 21. Nd5 Rg8 22. Nc7 Qe7 23. Nd5 Bxd5 24. Rxd5 Nxd5 25. cxd5 Kh8 26. f4 f6 27. Qh5 exf4 28. Qh4 fxe3 29. Bxf6+ Qxf6 30. Qxf6+ Rg7 31. Qf8+ Rg8 32. Qf6+ Rg7 33. Qe6 Re7 34. Qxe7 e2 35. Qxe2 h5 36. Qe6 h4 37. Qxd6 h3 38. gxh3 Kh7 39. Qxb6 Kg7 40. Qc5 Kf7 41. d6 Ke8 42. Qd5 Kd7 43. b6 Kc8 44. b7+ Kb8 45. Qg8+ Kxb7 46. d7 Kc7 47. d8=Q+ Kc6 48. Qge8+ Kc5 49. Qdd7 Kc4 50. Qec8+ Kb3 51. Qdb7+ Ka2 52. Qca8# 1-0
+
+
+[Event "rated blitz game"]
+[Site "https://lichess.org/2qAYEwZ2"]
+[Date "2026.12.30"]
+[Round "-"]
+[White "TuttlePower"]
+[Black "Shahrad_see32"]
+[Result "0-1"]
+[GameId "2qAYEwZ2"]
+[UTCDate "2026.12.30"]
+[UTCTime "15:08:35"]
+[WhiteElo "1593"]
+[BlackElo "1637"]
+[WhiteRatingDiff "-5"]
+[BlackRatingDiff "+48"]
+[Variant "Standard"]
+[TimeControl "180+0"]
+[ECO "B01"]
+[Opening "Scandinavian Defense: Valencian Variation"]
+[Termination "Normal"]
+
+1. e4 d5 2. exd5 Qxd5 3. Nc3 Qd8 4. Nf3 Nc6 5. d4 Nf6 6. Bg5 h6 7. Bxf6 exf6 8. d5 Ne5 9. Bb5+ Bd7 10. Bxd7+ Qxd7 11. Nxe5 fxe5 12. O-O Bd6 13. Re1 O-O 14. Ne4 Qf5 15. c4 Qf4 16. Re3 f5 17. Rf3 Qxe4 18. b3 Qh4 19. Rh3 Qd4 20. Qh5 Qg4 21. Qxg4 fxg4 22. Re3 Bc5 23. Re4 Bxf2+ 24. Kh1 Bd4 25. Rxg4 Rf6 26. Rd1 Raf8 27. h3 Rf1+ 28. Rxf1 Rxf1+ 29. Kh2 Bg1+ 30. Kg3 Bd4 31. h4 Ra1 32. a4 Ra3 33. Rg6 Rxb3+ 34. Kg4 Rb6 35. Rxb6 axb6 36. Kf3 Kf7 37. g4 Kf6 38. Ke4 g5 39. h5 Ke7 40. Kd3 Kd6 41. Ke4 c6 42. dxc6 bxc6 43. Kd3 Kc5 44. Ke4 b5 45. axb5 cxb5 46. cxb5 Kxb5 47. Kf5 Kc4 48. Kg6 e4 49. Kxh6 e3 50. Kxg5 e2 51. h6 e1=Q 52. h7 Qe3+ 53. Kg6 Qe4+ 54. Kh6 Qxg4 55. h8=Q Qh4+ 56. Kg6 Qxh8 57. Kf5 Qf6+ 58. Kg4 Kd5 59. Kh5 Ke4 60. Kg4 Be5 61. Kh5 Qg7 62. Kh4 Bf6+ 63. Kh5 Qg5# 0-1
+
+
